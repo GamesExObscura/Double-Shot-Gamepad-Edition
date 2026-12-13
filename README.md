@@ -2,12 +2,11 @@
 
 <p align="center"><img src="assets/DoubleShot.png" alt="Double Shot" width="160"></p>
 
-Use a real **Wii U GamePad** with **CemuX**, **AzaharX** and **melonDSX** through an ESP32-C5-Zero USB adapter. Pair using on-screen symbols, then use the blue GamePad menu to switch emulators and browse PC folders for digital amiibo and supported figures. Pairing and country settings are saved, and automatic recovery helps restore the connection if the adapter stops responding.
+Use a real **Wii U GamePad** with **CemuX**, **AzaharX** and **melonDSX** through an ESP32-C5-Zero USB adapter. Pair using on-screen symbols, then use the blue GamePad menu to switch emulators and browse folders on the PC for digital amiibo and supported figures. Pairing and country settings are saved for the ESP32-C5-Zero, and automatic recovery helps restore the connection if the adapter stops responding.
 
 <p align="center"><img src="assets/DoubleShot-GamePad-Menu.png" alt="The DoubleShot GamePad menu: CemuX, AzaharX and melonDSX tabs, NFC / digital figures, NFC file folders on PC, Controls, Microphone, Camera, Rumble, Reconnect, Pair GamePad and Return to game" width="640"></p>
 
-This is the GamePad edition of [Double Shot](https://github.com/GamesExObscura/Double-Shot), which turns a Windows handheld into a second screen for the same emulators. The Handheld PC mode is preserved as a separate device mode.
-
+This is the GamePad edition of [Double Shot](https://github.com/GamesExObscura/Double-Shot), which allows the bottom screens and gamepad screen to be streamed to a real Gamepad.
 ## What you need
 
 - A Wii U GamePad.
@@ -18,9 +17,9 @@ This is the GamePad edition of [Double Shot](https://github.com/GamesExObscura/D
 
 Get **DoubleShot-GamePad-Edition-v1.0.0-Windows-x64.zip** from [Releases](../../releases) and extract it to a permanent folder. Keep `Double Shot.exe`, its workers, `firmware` and `tools` together.
 
-1. Close the emulators, DoubleShot and any remaining GamePadBridge worker. Connect the ESP32-C5-Zero with the USB data cable.
+1. Connect the ESP32-C5-Zero with the USB data cable.
 2. Run `Install-GamePad-Firmware.cmd`. It includes Python and esptool, so nothing else needs installing. Select the adapter if asked.
-3. On first installation choose the country where you will use it (**US** for the United States). Compatible updates keep the saved country and pairing.
+3. On first installation choose the country where you will use it. Compatible updates keep the saved country and pairing.
 4. Wait for **SUCCESS**.
 5. In an emulator, open **File > Double Shot > Set up/Pair... > GamePad**. Turn the GamePad on, press its red **SYNC** button, and enter the four symbols shown on the PC. After that it connects automatically.
 
@@ -30,7 +29,7 @@ Hold **HOME for three seconds** on the GamePad to open the blue DoubleShot menu.
 
 | Button | Function |
 | --- | --- |
-| CemuX / AzaharX / melonDSX | Connect to that open emulator |
+| CemuX / AzaharX / melonDSX | Connect to that emulator when open |
 | NFC / digital figures | Browse supported figure files |
 | NFC file folders on PC | Choose and save folders; supports subfolders |
 | Controls | Open controls settings |
@@ -46,15 +45,14 @@ Emulation pauses for several seconds while CemuX or AzaharX writes to a physical
 
 ## What's new in 1.0.0
 
-- Updated firmware, a blue splash and menu, symbol pairing, and automatic C5 recovery.
+- A blue splash and menu, symbol pairing, and automatic C5 recovery.
 - Saved country and pairing, preserved across compatible updates.
 - NFC folder browsing for digital amiibo and supported figures.
 - Touch, microphone, camera, rumble and motion; physical amiibo read and write in CemuX and AzaharX.
 
 ## Known limits
 
-- Builds and offline checks passed. The DSi camera path and the Fit Meter IR bridge still need hardware confirmation.
-- Physical 3DS Skylanders and Disney Infinity IR portals are not bridged through the GamePad.
+- The DSi camera path and the Fit Meter IR bridge still need hardware confirmation.
 - Windows x64 only. You must supply your own games and system files; no Nintendo system dumps, games, amiibo dumps, keys or saved pairing data are included.
 
 ## Credits and licenses
