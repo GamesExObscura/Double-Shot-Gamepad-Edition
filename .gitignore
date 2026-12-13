@@ -1,0 +1,10 @@
+build/
+build-*/
+__pycache__/
+*.pyc
+local-backups/
+physical-nfc-backups/
+GamePad-telemetry/
+camera-diagnostics/
+private-backups/
+RELEASE-SOURCE.json

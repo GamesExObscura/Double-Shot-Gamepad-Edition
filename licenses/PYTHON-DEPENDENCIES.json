@@ -1,0 +1,67 @@
+[
+  {
+    "Name": "esptool",
+    "Version": "4.14.0",
+    "License": "See included metadata/licenses"
+  },
+  {
+    "Name": "intelhex",
+    "Version": "2.3.0",
+    "License": "BSD"
+  },
+  {
+    "Name": "PyYAML",
+    "Version": "6.0.3",
+    "License": "MIT"
+  },
+  {
+    "Name": "reedsolo",
+    "Version": "1.7.0",
+    "License": "Public Domain"
+  },
+  {
+    "Name": "pyserial",
+    "Version": "3.5",
+    "License": "BSD"
+  },
+  {
+    "Name": "ecdsa",
+    "Version": "0.19.2",
+    "License": "MIT"
+  },
+  {
+    "Name": "six",
+    "Version": "1.17.0",
+    "License": "MIT"
+  },
+  {
+    "Name": "cryptography",
+    "Version": "44.0.3",
+    "License": "Apache-2.0 OR BSD-3-Clause"
+  },
+  {
+    "Name": "cffi",
+    "Version": "2.1.1",
+    "License": "See included metadata/licenses"
+  },
+  {
+    "Name": "pycparser",
+    "Version": "3.12",
+    "License": "See included metadata/licenses"
+  },
+  {
+    "Name": "bitstring",
+    "Version": "4.4.0",
+    "License": "MIT"
+  },
+  {
+    "Name": "tibs",
+    "Version": "0.5.7",
+    "License": "        The MIT License\n\n\tCopyright (c) 2025 Scott Griffiths (dr.scottgriffiths@gmail.com)\n\n\tPermission is hereby granted, free of charge, to any person obtaining a copy\n\tof this software and associated documentation files (the \"Software\"), to deal\n\tin the Software without restriction, including without limitation the rights\n\tto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\n\tcopies of the Software, and to permit persons to whom the Software is\n\tfurnished to do so, subject to the following conditions:\n\n\tThe above copyright notice and this permission notice shall be included in\n\tall copies or substantial portions of the Software.\n\n\tTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\n\tIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\n\tFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\n\tAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\n\tLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\n\tOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN\n\tTHE SOFTWARE.\n"
+  },
+  {
+    "Name": "bitarray",
+    "Version": "3.12.3",
+    "License": "PSF-2.0"
+  }
+]
