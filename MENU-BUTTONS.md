@@ -11,10 +11,11 @@ Hold **HOME for three seconds** to open DoubleShot. In CemuX a short HOME press 
 | Microphone / Camera | Show availability and whether a game is using the device. They are available automatically on game demand, rather than manual on/off switches. |
 | Rumble | Adjust vibration strength/test using the rumble page. |
 | Reconnect | Retry the selected emulator; if the USB worker is stopped, open adapter selection. |
-| Pair GamePad | Open the pairing page. **Pair again** starts a new C5 association; use the red SYNC button and the displayed symbols. **Choose USB adapter** selects the adapter. |
 | Return to game | Close the DoubleShot menu and return to the current game stream. |
 | Back / Menu | Return from the current page to the main DoubleShot menu. |
 
 Physical amiibo do not require the digital NFC picker: use the game's own scan/write prompt. Camera and mic support depends on the game/system and emulator. melonDSX provides microphone, supported DS rumble/motion accessories and the DSi camera input path; its camera path has not received a new hardware acceptance test for this release.
 
 The Fit Meter IR bridge is included for CemuX but has not been tested against a physical Fit Meter. Physical 3DS Skylanders/Disney IR portals are not bridged through the GamePad. Their existing emulated portal functions are preserved.
+
+Version 1.1.0 removes pairing from the GamePad menu. Pair or re-sync from the PC emulator using **File > Double Shot > Set up/Pair... > GamePad**. The bottom menu row now contains only Reconnect and Return to game.

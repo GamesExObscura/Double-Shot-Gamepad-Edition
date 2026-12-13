@@ -4,8 +4,8 @@
 #include <filesystem>
 #include <stdexcept>
 namespace doubleshot::build {
-inline constexpr unsigned Revision=2026121239;
-inline constexpr wchar_t Label[]=L"DOUBLESHOT-GAMEPAD-EDITION-1.0.0";
+inline constexpr unsigned Revision=2026121246;
+inline constexpr wchar_t Label[]=L"DOUBLESHOT-GAMEPAD-EDITION-1.1.0";
 inline constexpr wchar_t WindowClass[]=L"DoubleShotPrivateGamePadMenu-20261204";
 inline constexpr wchar_t MutexName[]=L"Local\\DoubleShotPrivateGamePadMenu-20261204";
 inline constexpr unsigned QueryMessage=WM_APP+61;

@@ -7,8 +7,8 @@ LANGUAGE 9, 1
 
 1 VERSIONINFO
 #ifdef DOUBLE_SHOT_GAMEPAD_C5
- FILEVERSION 1,0,0,0
- PRODUCTVERSION 1,0,0,0
+ FILEVERSION 1,1,0,0
+ PRODUCTVERSION 1,1,0,0
 #else
  FILEVERSION 0,1,0,0
  PRODUCTVERSION 0,1,0,0
@@ -23,6 +23,8 @@ BEGIN
 #ifdef DOUBLE_SHOT_GAMEPAD_C5
             VALUE "FileDescription", "DoubleShot GamePad Edition\0"
             VALUE "ProductName", "DoubleShot GamePad Edition\0"
+            VALUE "FileVersion", "1.1.0\0"
+            VALUE "ProductVersion", "1.1.0\0"
 #else
             VALUE "FileDescription", "Double Shot\0"
             VALUE "ProductName", "Double Shot\0"

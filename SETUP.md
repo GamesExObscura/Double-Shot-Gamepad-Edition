@@ -17,3 +17,5 @@ In CemuX, a short HOME press opens the native Wii U HOME menu on both the TV and
 AzaharX fullscreen menu: move the pointer to the top edge of the fullscreen emulation window to reveal the menu; move away to hide it. An open menu stays visible. F11 retains its existing fullscreen function; no F10 shortcut was added.
 
 Supply your own legally obtained game/system files using each emulator's normal setup. This package contains no Nintendo system dumps, games, amiibo dumps, keys or saved pairing data.
+
+Version 1.1.0 removes pairing from the GamePad menu. Pair or re-sync from the PC emulator using **File > Double Shot > Set up/Pair... > GamePad**. The bottom menu row now contains only Reconnect and Return to game.

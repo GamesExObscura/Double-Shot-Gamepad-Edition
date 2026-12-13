@@ -29,7 +29,7 @@ python ./third_party/esp-idf/tools/idf_tools.py install esp-clang
 ./Build-Firmware.ps1
 ```
 
-The build applies the included Toffee pairing and USB backpressure patches to that checkout. It uses `firmware/sdkconfig.accepted`, retaining the tested memory, radio aggregation and USB profile. The portable CMake edits relocate dependencies; the firmware application code and project version retain the accepted implementation with release identity DSGP-1.0.0. The packaged firmware adds the bounded physical NFC write policy while retaining the accepted country, pairing and splash implementation.
+The build applies the included Toffee pairing and USB backpressure patches to that checkout. It uses `firmware/sdkconfig.accepted`, retaining the tested memory, radio aggregation and USB profile. The portable CMake edits relocate dependencies; the firmware application code and project version retain the accepted implementation with firmware identity DSGP-1.0.0. The packaged firmware adds the bounded physical NFC write policy while retaining the accepted country, pairing and splash implementation.
 
 Firmware output is `build/firmware`. Copy `firmware.bin`, `bootloader/bootloader.bin` and `partition_table/partition-table.bin` to a release `firmware` folder and regenerate its `IMAGES.json` hashes before distributing a new build. The installer stamps a unique application version and validates the image XOR/SHA256 for each actual upload. It does not erase NVS on compatible updates.
 
@@ -48,3 +48,5 @@ The host recovery check (`tests/c5-recovery-test.cpp`) verifies reset spacing, b
 Country configuration is handled by `tools/gamepad_region.py` inside the firmware installer. A valid saved `ds_region/country` is independent of firmware/upload identity. Emulator setup contains no country dialog.
 
 Physical NFC writes use the emulator encrypted output and a bounded, authenticated return path. User hardware confirmation covers CemuX and AzaharX scanning and native write-back; ACCESSORY-STATUS.md states the exact status. The Fit Meter vectors use synthetic payloads and public wire layouts; no proprietary game/SDK code or personal activity records are included. Test-AccessoryProtocol.ps1 tests writes and native IR without touching a device.
+
+This menu update changes the Windows receiver. Existing 1.0.0 firmware remains compatible; a firmware flash is not required to get the new menu. Bundled firmware stays DSGP-1.0.0.

@@ -100,7 +100,7 @@ void DrawBlueMenu(View& v,HDC dc){
         const auto op=SelectObject(dc,pen),ob=SelectObject(dc,GetStockObject(NULL_BRUSH));RoundRect(dc,r.left,r.top,r.right,r.bottom,16,16);
         SelectObject(dc,ob);SelectObject(dc,op);DeleteObject(pen);r.left+=14;r.right-=10;text(r,label);
     };
-    text({24,16,670,57},v.blue_page==1?L"Double Shot  /  NFC folders":v.blue_page==2?L"Double Shot  /  Pair GamePad":L"Double Shot  /  GamePad");
+    text({24,16,670,57},v.blue_page==1?L"Double Shot  /  NFC folders":L"Double Shot  /  GamePad");
     const auto sample=v.output.Read();
     if(sample.state==doubleshot::device::State::Streaming||sample.state==doubleshot::device::State::Ready)
         text({24,65,830,105},L"Press HOME for Wii U Menu, Hold 3 second for DoubleShot",RGB(168,221,255));
@@ -114,17 +114,6 @@ void DrawBlueMenu(View& v,HDC dc){
             text(row,v.nfc_folders[i].empty()?L"No folder selected":v.nfc_folders[i].wstring(),RGB(168,221,255));
         }
         text({24,434,830,470},L"Files stay on this PC. Each folder is saved for future sessions.",RGB(168,221,255));
-    }else if(v.blue_page==2){
-        button(m::Back,L"Menu");
-        text({24,119,830,164},L"Turn on the GamePad and press its red SYNC button.");
-        text({24,166,830,205},L"Enter these symbols on the GamePad, from left to right:");
-        if(sample.state==doubleshot::device::State::Pairing&&sample.code<256){
-            constexpr std::array symbols{L"\u2660  Spade",L"\u2665  Heart",L"\u2666  Diamond",L"\u2663  Club"};
-            for(unsigned i=0;i<4;++i){const m::Rect cell{24+204L*i,226,216+204L*i,300};button(cell,symbols[(sample.code>>(6-2*i))&3]);}
-        }else text({24,226,830,300},sample.state==doubleshot::device::State::Ready||sample.state==doubleshot::device::State::Streaming?
-            L"GamePad connected. Choose Menu to continue.":L"Waiting for pairing. Choose Pair again if you synced back to the Wii U.");
-        button(m::Pair,L"Pair again");button(m::Reconnect,L"Choose USB adapter");
-        text({24,434,830,470},L"Pair again replaces the C5's saved GamePad association.",RGB(168,221,255));
     }else{
         for(unsigned i=0;i<3;++i){
             button(m::Hosts[i],doubleshot::desktop::Names[i],v.blue_selected==int(i));
@@ -140,7 +129,7 @@ void DrawBlueMenu(View& v,HDC dc){
         };
         accessory(m::Mic,L"Microphone",doubleshot::device::Microphone,1);
         accessory(m::Camera,L"Camera",doubleshot::device::CameraEncoded,2);button(m::Rumble,L"Rumble");
-        button(m::Reconnect,L"Reconnect");button(m::Pair,L"Pair GamePad");button(m::Resume,L"Return to game");
+        button(m::Reconnect,L"Reconnect");button(m::Resume,L"Return to game");
     }
     SelectObject(dc,old);DeleteObject(font);
 }
@@ -156,19 +145,8 @@ bool BlueMenuPointer(View& v,POINT p,bool start){
         }
         return true;
     }
-    if(v.blue_page==2){
-        if(has(m::Pair)){
-            if(v.output.Read().state!=doubleshot::device::State::Pairing){
-                UCHAR code{};if(BCryptGenRandom(nullptr,&code,1,BCRYPT_USE_SYSTEM_PREFERRED_RNG)>=0&&v.output.PairNew(code))
-                    v.Status(L"Starting new GamePad pairing; wait for the symbols.");
-                else v.Status(L"Connect the C5 adapter first, then choose Pair again.");
-            }
-        }else if(has(m::Reconnect))SendMessageW(v.window,WM_COMMAND,PhysicalGamePad,0);
-        return true;
-    }
     for(unsigned i=0;i<3;++i)if(has(m::Hosts[i])){SelectBlueHost(v,i);return true;}
     if(has(m::Folders))OpenBlueMenu(v,1);
-    else if(has(m::Pair))OpenBlueMenu(v,2);
     else if(has(m::Reconnect)){
         if(!v.output.Enabled())SendMessageW(v.window,WM_COMMAND,PhysicalGamePad,0);
         else if(v.blue_selected>=0)SelectBlueHost(v,unsigned(v.blue_selected));
@@ -227,9 +205,10 @@ void BlueMenuSelfTest(View& v,const std::filesystem::path& directory){
         std::ofstream f(directory/name,std::ios::binary);f.write(reinterpret_cast<char*>(&header),sizeof(header));f.write(reinterpret_cast<char*>(&info.bmiHeader),sizeof(info.bmiHeader));f.write(reinterpret_cast<char*>(pixels.data()),std::streamsize(pixels.size()*4));
     };
     capture(L"blue-folders.bmp");OpenBlueMenu(v);capture(L"blue-menu.bmp");
-    tap(doubleshot::menu::Pair);if(v.blue_page!=2)throw std::runtime_error("Pairing page did not open");capture(L"blue-pairing.bmp");
-    tap({24,314,830,365});if(v.blue_page!=2)throw std::runtime_error("Former country target still changes emulator setup");
-    tap(doubleshot::menu::Back);OpenBlueMenu(v);
+    // The old pairing-button centre is the gap between the two remaining actions.
+    // It must neither navigate nor start pairing when touched.
+    BlueMenuPointer(v,{427,405},true);
+    if(v.blue_page!=0||!v.blue_open)throw std::runtime_error("Removed pairing target still navigates");
     OpenBlueMenu(v);tap(doubleshot::menu::Nfc);
     if(!v.amiibo_open||!v.nfc_categories||v.nfc_paths)throw std::runtime_error("Digital figure browser did not open");
     SelectBlueHost(v,0);if(v.azahar||v.melonds||v.SkySlotCount()!=16)throw std::runtime_error("Cemu portal menu profile failed");
@@ -357,5 +336,5 @@ void BlueMenuSelfTest(View& v,const std::filesystem::path& directory){
     std::cout<<"PASS full bottom-screen touch: actual raw GamePad packets reach 3DS and DS source corners and centre within one source pixel, without old side bars.\n";
     v.output.Stop();
     for(unsigned i=0;i<3;++i)doubleshot::desktop::Withdraw(i);
-    std::cout<<"PASS blue GamePad menu: three DPAPI endpoints, platform portal layouts, nested NFC folders/Up, pairing, HOME short/three-second hold, menu latch, raw IMU, zero gameplay hit rectangles, raw GamePad touch through former menu/NFC/HOME locations and rendered previews.\n";
+    std::cout<<"PASS blue GamePad menu: three DPAPI endpoints, platform portal layouts, nested NFC folders/Up, two-button bottom row with no pairing target, HOME short/three-second hold, menu latch, raw IMU, zero gameplay hit rectangles, raw GamePad touch through former menu/NFC/HOME locations and rendered previews.\n";
 }
